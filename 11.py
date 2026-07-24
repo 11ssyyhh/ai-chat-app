@@ -1,0 +1,1 @@
+# .\venv_new\Scripts\python.exe -m streamlit run app.py
