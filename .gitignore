@@ -1,4 +1,4 @@
-# Python virtual environment
+﻿# Python virtual environment
 .venv/
 venv/
 
@@ -16,3 +16,11 @@ __pycache__/
 # Streamlit
 .streamlit/secrets.toml
 venv_new/
+# Generated data
+chroma_db/
+*.db
+chunks_data.json
+
+# Temp files
+11.py
+write_app.py
