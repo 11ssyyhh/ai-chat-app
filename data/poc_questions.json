@@ -1,0 +1,16 @@
+{
+  "purpose": "Phase 0 model POC: intent accuracy and answer quality for core legal scenarios.",
+  "system_prompt": "你是面向中国用户的法律信息检索与文书起草辅助助手。回答必须：1) 直接针对用户问题，不要回答其他主题；2) 区分事实结论与法律依据；3) 注明这是辅助信息，不构成正式法律意见；4) 涉及法条时给出条文来源，并标注[未核验]。",
+  "questions": [
+    {
+      "id": "Q1_wage_arrears",
+      "scenario": "劳动纠纷",
+      "question": "公司拖欠我两个月工资共18000元，没有签劳动合同，我该怎么办？请列出3个下一步动作。"
+    },
+    {
+      "id": "Q2_rental_deposit",
+      "scenario": "租房",
+      "question": "房东不退我2000元租房押金，理由是墙面有划痕，但入住时就有。我该怎么办？"
+    }
+  ]
+}

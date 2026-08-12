@@ -1,0 +1,37 @@
+{
+  "id": "labor",
+  "name": "劳动纠纷",
+  "version": "0.1.0",
+  "description": "处理拖欠工资、未签劳动合同、违法辞退、加班费、社保等劳动维权问题。",
+  "trigger_keywords": ["工资", "拖欠", "劳动合同", "辞退", "加班", "仲裁", "社保", "离职", "双倍工资", "经济补偿"],
+  "intake_fields": [
+    {"key": "employer", "label": "公司/单位名称", "type": "text", "required": true},
+    {"key": "work_start", "label": "入职时间", "type": "date", "required": false},
+    {"key": "work_end", "label": "离职/当前时间", "type": "date", "required": false},
+    {"key": "has_contract", "label": "是否签书面劳动合同", "type": "bool", "required": true},
+    {"key": "wage_arrears_amount", "label": "拖欠工资金额", "type": "number", "required": false},
+    {"key": "claims", "label": "主张事项", "type": "multi", "required": false, "options": ["工资", "双倍工资差额", "经济补偿", "赔偿金", "加班费", "补缴社保"]}
+  ],
+  "doc_types": [
+    {"id": "arbitration_application", "name": "劳动仲裁申请书"},
+    {"id": "resignation_notice", "name": "被迫解除劳动合同通知书"},
+    {"id": "wage_demand_letter", "name": "工资催告函"},
+    {"id": "evidence_list", "name": "证据清单"},
+    {"id": "labor_inspection_complaint", "name": "劳动监察投诉书"}
+  ],
+  "output_schema": {
+    "answer": "markdown",
+    "citations": "string[]",
+    "risk_level": "低|中|高",
+    "needs_human_review": "bool",
+    "unverified_citations": "string[]"
+  },
+  "safety_rules": [
+    "拒绝伪造证据、虚假陈述、冒充员工等违法请求",
+    "拒绝承诺仲裁/诉讼结果",
+    "双倍工资、经济补偿等金额需结合入职时间和月工资计算",
+    "提醒一年仲裁时效与劳动关系存续期间的特殊规则"
+  ],
+  "citation_scope": ["民法典", "劳动合同法", "劳动争议调解仲裁法", "劳动法", "劳动保障监察条例", "劳动合同法实施条例", "确立劳动关系通知", "劳动争议司法解释一"],
+  "eval_set_ref": "data/eval_set.json#LAB_*"
+}

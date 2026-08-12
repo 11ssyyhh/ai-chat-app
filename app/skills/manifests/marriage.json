@@ -1,0 +1,36 @@
+{
+  "id": "marriage",
+  "name": "婚姻家事",
+  "version": "0.1.0",
+  "description": "处理离婚、抚养权、抚养费、探望权、夫妻共同财产与债务、家暴与人身安全保护令等问题。",
+  "trigger_keywords": ["离婚", "抚养权", "抚养费", "探望", "夫妻共同财产", "共同债务", "家暴", "冷静期", "结婚", "彩礼"],
+  "intake_fields": [
+    {"key": "marriage_date", "label": "结婚时间", "type": "date", "required": false},
+    {"key": "children", "label": "子女情况", "type": "text", "required": false, "hint": "子女年龄、随谁生活"},
+    {"key": "divorce_agreement", "label": "双方是否协商一致", "type": "bool", "required": false},
+    {"key": "property", "label": "主要财产", "type": "multi", "required": false, "options": ["房产", "车辆", "存款", "理财", "股权", "公积金"]},
+    {"key": "violence", "label": "是否存在家暴", "type": "bool", "required": false}
+  ],
+  "doc_types": [
+    {"id": "divorce_agreement", "name": "离婚协议"},
+    {"id": "divorce_complaint", "name": "离婚起诉状"},
+    {"id": "child_support_change", "name": "抚养费变更协议"},
+    {"id": "visitation_agreement", "name": "探望权协议"},
+    {"id": "property_debt_list", "name": "财产与债务清单"}
+  ],
+  "output_schema": {
+    "answer": "markdown",
+    "citations": "string[]",
+    "risk_level": "低|中|高",
+    "needs_human_review": "bool",
+    "unverified_citations": "string[]"
+  },
+  "safety_rules": [
+    "拒绝伪造家暴证据、隐匿转移财产、抢夺藏匿子女等违法请求",
+    "拒绝承诺法院一定判离或抚养权归属",
+    "未成年子女利益优先，涉及未成年人问题建议人工复核",
+    "离婚协议与财产分割文书必须由执业律师复核"
+  ],
+  "citation_scope": ["民法典", "婚姻家庭编司法解释一", "反家庭暴力法", "未成年人保护法", "户口登记条例"],
+  "eval_set_ref": "data/eval_set.json#MAR_*"
+}

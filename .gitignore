@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/*.db
+data/*.db-*
+data/uploads/
+data/pgdata/
+data/pg-dist/
+data/pg-binaries.jar
+data/pg.log
+server.log
+server.err.log
+build/
+dist/

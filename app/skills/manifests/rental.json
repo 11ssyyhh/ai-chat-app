@@ -1,0 +1,36 @@
+{
+  "id": "rental",
+  "name": "租房纠纷",
+  "version": "0.1.0",
+  "description": "处理押金返还、租金争议、断水断电、转租、买卖不破租赁、提前收房等问题。",
+  "trigger_keywords": ["押金", "房东", "租房", "租赁", "租金", "退租", "转租", "断水断电", "买卖不破租赁"],
+  "intake_fields": [
+    {"key": "has_contract", "label": "是否签租赁合同", "type": "bool", "required": true},
+    {"key": "deposit_amount", "label": "押金金额", "type": "number", "required": false},
+    {"key": "lease_end", "label": "租期截止时间", "type": "date", "required": false},
+    {"key": "dispute", "label": "争议类型", "type": "multi", "required": false, "options": ["押金扣留", "涨租", "断水断电", "提前收房", "转租", "中介跑路"]},
+    {"key": "move_in_record", "label": "是否有入住交接记录", "type": "bool", "required": false}
+  ],
+  "doc_types": [
+    {"id": "deposit_demand_letter", "name": "押金催告函"},
+    {"id": "lease_termination_notice", "name": "解除租赁合同通知"},
+    {"id": "check_in_out_list", "name": "房屋交接单"},
+    {"id": "rental_contract_checklist", "name": "租赁合同要点清单"},
+    {"id": "deposit_complaint", "name": "押金纠纷起诉状"}
+  ],
+  "output_schema": {
+    "answer": "markdown",
+    "citations": "string[]",
+    "risk_level": "低|中|高",
+    "needs_human_review": "bool",
+    "unverified_citations": "string[]"
+  },
+  "safety_rules": [
+    "拒绝伪造押金收据、故意损坏房屋、冒充房东转租等违法请求",
+    "拒绝暴力催讨或威胁房东",
+    "押金只抵扣实际损失，需由房东举证",
+    "强调买卖不破租赁与租期内不得擅自断水断电"
+  ],
+  "citation_scope": ["民法典", "房屋租赁合同司法解释", "商品房屋租赁管理办法", "电力法", "城市供水条例", "北京市住房租赁条例"],
+  "eval_set_ref": "data/eval_set.json#REN_*"
+}

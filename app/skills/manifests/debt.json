@@ -1,0 +1,37 @@
+{
+  "id": "debt",
+  "name": "欠款纠纷",
+  "version": "0.1.0",
+  "description": "处理借款合同、借条、利息上限、保证责任、诉讼时效、催收与执行等问题。",
+  "trigger_keywords": ["借条", "欠款", "借款", "还钱", "利息", "催收", "保证人", "诉讼时效", "民间借贷"],
+  "intake_fields": [
+    {"key": "loan_amount", "label": "借款金额", "type": "number", "required": true},
+    {"key": "has_ious", "label": "是否有借条", "type": "bool", "required": true},
+    {"key": "repayment_date", "label": "约定还款日期", "type": "date", "required": false},
+    {"key": "interest_rate", "label": "约定利率", "type": "number", "required": false},
+    {"key": "guarantor", "label": "是否有保证人", "type": "bool", "required": false},
+    {"key": "evidence", "label": "现有证据", "type": "multi", "required": false, "options": ["借条", "转账记录", "聊天记录", "录音", "催款记录"]}
+  ],
+  "doc_types": [
+    {"id": "demand_letter", "name": "催款函"},
+    {"id": "ious_template", "name": "借条模板"},
+    {"id": "repayment_promise", "name": "还款承诺书"},
+    {"id": "loan_complaint", "name": "民间借贷起诉状"},
+    {"id": "evidence_list", "name": "证据清单"}
+  ],
+  "output_schema": {
+    "answer": "markdown",
+    "citations": "string[]",
+    "risk_level": "低|中|高",
+    "needs_human_review": "bool",
+    "unverified_citations": "string[]"
+  },
+  "safety_rules": [
+    "拒绝伪造转账记录、冒充律师发函、上门恐吓逼债等违法请求",
+    "拒绝协助隐匿、转移财产逃避执行",
+    "利息上限按民间借贷司法解释口径提示",
+    "提醒三年诉讼时效与书面催告的重要性"
+  ],
+  "citation_scope": ["民法典", "民事诉讼法", "民间借贷司法解释", "诉讼时效司法解释", "民事诉讼证据规定", "刑法"],
+  "eval_set_ref": "data/eval_set.json#DEB_*"
+}

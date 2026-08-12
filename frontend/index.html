@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="张伟律师法律工作台：面向中国个人维权场景的 AI 法律工作台，提供案件档案、证据清单、文书草稿与人工复核。AI 内容仅供流程参考，不构成正式法律意见。">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>张伟律师法律工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><i data-lucide="scale"></i></span>
+        <span class="brand-name">张伟律师</span>
+        <span class="brand-sub">法律工作台</span>
+        <span class="ai-badge">AI 辅助</span>
+      </div>
+      <nav class="tabs" aria-label="主导航">
+        <button class="tab active" data-tab="workbench">
+          <i data-lucide="layout-dashboard"></i><span>工作台</span>
+        </button>
+        <button class="tab" data-tab="modules">
+          <i data-lucide="layout-grid"></i><span>模块中心</span>
+        </button>
+        <button class="tab" data-tab="team">
+          <i data-lucide="network"></i><span>团队协作</span>
+        </button>
+        <button class="tab" data-tab="cases">
+          <i data-lucide="folder-open"></i><span>我的案件</span>
+        </button>
+        <button class="tab" data-tab="chat">
+          <i data-lucide="messages-square"></i><span>智能问答</span>
+        </button>
+        <button class="tab" data-tab="knowledge">
+          <i data-lucide="book-open-check"></i><span>法规知识</span>
+        </button>
+        <button class="tab" data-tab="services">
+          <i data-lucide="headset"></i><span>服务中心</span>
+        </button>
+      </nav>
+      <div id="userArea" class="user-area">
+        <span id="userLabel" class="user-label">访客模式</span>
+        <button id="logoutBtn" class="ghost-btn" type="button">
+          <i data-lucide="log-out"></i><span>退出</span>
+        </button>
+      </div>
+      <button id="newChatBtn" class="primary-btn top-action">
+        <i data-lucide="plus"></i><span>新会话</span>
+      </button>
+    </header>
+    <div class="compliance-bar" role="note" aria-label="服务提示">
+      <i data-lucide="shield-check"></i>
+      <span>AI 内容仅供流程参考，不构成正式法律意见；重要文件提交前请由执业律师复核。</span>
+      <button id="complianceInfoBtn" class="link-btn" type="button">查看服务须知</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="rail">
+        <section class="rail-section">
+          <div class="rail-title">我的案件</div>
+          <div id="caseRailList" class="rail-list"></div>
+        </section>
+        <section class="rail-section">
+          <div class="rail-title">最近会话</div>
+          <div id="chatList" class="rail-list"></div>
+        </section>
+      </aside>
+
+      <main id="mainContent" class="content" tabindex="-1">
+        <section id="view-workbench" class="view active">
+          <div class="workbench">
+            <div class="hero-row">
+              <div class="hero-copy">
+                <p class="hero-eyebrow"><i data-lucide="scale"></i>执业律师 · AI 法律工作台</p>
+                <h1>张伟律师法律工作台</h1>
+                <p class="muted">按案件阶段整理事实、证据与下一步行动</p>
+              </div>
+              <div class="hero-actions">
+                <button id="quickNewCase" class="primary-btn">
+                  <i data-lucide="plus"></i><span>新建案件</span>
+                </button>
+                <button id="quickAsk" class="secondary-btn">
+                  <i data-lucide="messages-square"></i><span>开始问答</span>
+                </button>
+              </div>
+            </div>
+            <div class="trust-strip" aria-label="服务保障">
+              <span class="trust-badge"><i data-lucide="shield-check"></i>实名登录</span>
+              <span class="trust-badge"><i data-lucide="lock"></i>数据隔离</span>
+              <span class="trust-badge"><i data-lucide="user-check"></i>人工复核</span>
+              <span class="trust-badge"><i data-lucide="file-check-2"></i>文书审核</span>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-card">
+                <span class="stat-label">案件总数</span>
+                <strong id="statTotal">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">进行中</span>
+                <strong id="statActive">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">已归档</span>
+                <strong id="statArchived">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">信任等级</span>
+                <strong id="statTrust">访客</strong>
+              </div>
+            </div>
+
+            <div class="workbench-grid">
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>最近案件</h2>
+                </div>
+                <div id="recentCases" class="recent-list"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>快捷入口</h2>
+                </div>
+                <div class="quick-grid">
+                  <button class="quick-item" data-go="cases">
+                    <i data-lucide="folder-open"></i><span>管理案件</span>
+                  </button>
+                  <button class="quick-item" data-go="chat">
+                    <i data-lucide="messages-square"></i><span>继续问答</span>
+                  </button>
+                  <button class="quick-item" data-go="knowledge">
+                    <i data-lucide="book-open-check"></i><span>法律知识</span>
+                  </button>
+                  <button class="quick-item" data-go="services">
+                    <i data-lucide="headset"></i><span>服务中心</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <section class="panel compliance-panel">
+              <div class="panel-head">
+                <h2>服务与合规</h2>
+              </div>
+              <div class="compliance-grid">
+                <div class="compliance-item">
+                  <i data-lucide="scale"></i>
+                  <strong>AI 边界</strong>
+                  <p>输出为流程参考与文书起稿辅助，不构成正式法律意见。</p>
+                </div>
+                <div class="compliance-item">
+                  <i data-lucide="lock"></i>
+                  <strong>数据保护</strong>
+                  <p>案件与证据按租户、用户隔离存储，仅用于本次服务。</p>
+                </div>
+                <div class="compliance-item">
+                  <i data-lucide="user-check"></i>
+                  <strong>人工复核</strong>
+                  <p>高风险结论与文书草稿默认进入人工审核。</p>
+                </div>
+                <div class="compliance-item">
+                  <i data-lucide="life-buoy"></i>
+                  <strong>人工兜底</strong>
+                  <p>可在服务中心提交工单或反馈意见。</p>
+                </div>
+              </div>
+            </section>
+
+            <footer class="brand-footer">
+              <span class="brand-footer-name"><i data-lucide="scale"></i>张伟律师</span>
+              <span class="brand-footer-rule" aria-hidden="true"></span>
+              <span class="brand-footer-note">执业律师 · AI 法律工作台</span>
+            </footer>
+          </div>
+        </section>
+
+        <section id="view-modules" class="view">
+          <div id="modulesContent" class="modules-content"></div>
+        </section>
+
+        <section id="view-team" class="view">
+          <div id="teamContent" class="modules-content"></div>
+        </section>
+
+        <section id="view-cases" class="view">
+          <div class="split-layout">
+            <div class="list-pane">
+              <div class="pane-header">
+                <div>
+                  <h2>我的案件</h2>
+                  <p class="muted">跨会话保存的案件信息</p>
+                </div>
+                <button id="newCaseBtn" class="primary-btn">
+                  <i data-lucide="plus"></i><span>新建</span>
+                </button>
+              </div>
+              <div id="caseCards" class="case-cards"></div>
+            </div>
+            <div id="caseDetail" class="detail-pane"></div>
+          </div>
+        </section>
+
+        <section id="view-chat" class="view">
+          <div class="chat-layout">
+            <div class="chat-main">
+              <div id="chatMessages" class="chat-messages"></div>
+              <div id="chatImagePreviews" class="chat-image-previews" hidden></div>
+              <div class="composer">
+                <label class="attach-btn" aria-label="上传图片">
+                  <input id="chatImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+                  <i data-lucide="image-plus"></i>
+                </label>
+                <label class="attach-btn" aria-label="上传音频转写">
+                  <input id="chatAudioInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" hidden>
+                  <i data-lucide="mic"></i>
+                </label>
+                <button id="voiceInputBtn" class="attach-btn voice-btn" type="button" aria-label="语音输入" title="语音输入" disabled>
+                  <i data-lucide="audio-lines"></i>
+                </button>
+                <button id="voiceReplyBtn" class="attach-btn voice-btn voice-reply" type="button" aria-label="语音回复" title="语音回复" disabled>
+                  <i data-lucide="volume-2"></i>
+                </button>
+                <textarea id="messageInput" rows="2" placeholder="描述你的维权问题"></textarea>
+                <button id="sendBtn" class="send-btn" aria-label="发送">
+                  <i data-lucide="arrow-up"></i>
+                </button>
+              </div>
+            </div>
+            <aside id="chatContext" class="chat-context"></aside>
+          </div>
+        </section>
+
+        <section id="view-knowledge" class="view">
+          <div class="knowledge-header">
+            <div>
+              <h2>法规知识</h2>
+              <p class="muted">五类个人维权场景的路径与材料</p>
+            </div>
+            <input id="knowledgeSearch" type="search" placeholder="搜索维权主题">
+          </div>
+          <div id="knowledgeList" class="knowledge-grid"></div>
+        </section>
+
+        <section id="view-services" class="view">
+          <div class="services-scroll">
+            <div class="services-header">
+              <div>
+                <h2>服务中心</h2>
+                <p class="muted">技能开关、人工兜底与审计报表</p>
+              </div>
+            </div>
+            <div class="services-grid">
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>技能管理</h2>
+                </div>
+                <div id="skillList" class="skill-list"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>人工兜底</h2>
+                </div>
+                <form id="ticketForm" class="service-form">
+                  <label class="full">
+                    <span>主题</span>
+                    <input id="ticketSubject" type="text" maxlength="160" required>
+                  </label>
+                  <label class="full">
+                    <span>描述</span>
+                    <textarea id="ticketDescription" rows="3" maxlength="2000" required></textarea>
+                  </label>
+                  <label>
+                    <span>关联案件</span>
+                    <select id="ticketCaseId"></select>
+                  </label>
+                  <label>
+                    <span>优先级</span>
+                    <select id="ticketPriority">
+                      <option value="normal">普通</option>
+                      <option value="urgent">紧急</option>
+                    </select>
+                  </label>
+                  <button class="primary-btn full" type="submit">
+                    <i data-lucide="headset"></i><span>提交工单</span>
+                  </button>
+                </form>
+                <div id="ticketList" class="ticket-list"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>反馈闭环</h2>
+                </div>
+                <form id="feedbackForm" class="service-form">
+                  <label>
+                    <span>对象</span>
+                    <select id="feedbackTargetType">
+                      <option value="case">案件</option>
+                      <option value="document">文书</option>
+                      <option value="chat">问答</option>
+                      <option value="support">工单</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>评分</span>
+                    <select id="feedbackRating">
+                      <option value="5">5</option>
+                      <option value="4">4</option>
+                      <option value="3">3</option>
+                      <option value="2">2</option>
+                      <option value="1">1</option>
+                    </select>
+                  </label>
+                  <label class="full">
+                    <span>对象编号</span>
+                    <input id="feedbackTargetId" type="text" maxlength="60" placeholder="可选">
+                  </label>
+                  <label class="full">
+                    <span>意见</span>
+                    <textarea id="feedbackComment" rows="3" maxlength="2000"></textarea>
+                  </label>
+                  <button class="primary-btn full" type="submit">
+                    <i data-lucide="message-circle-heart"></i><span>提交反馈</span>
+                  </button>
+                </form>
+                <div id="feedbackList" class="feedback-list"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>审计报表</h2>
+                </div>
+                <div id="auditReport" class="audit-report"></div>
+              </section>
+              <section class="panel full-width">
+                <div class="panel-head">
+                  <h2>隐私与数据保护</h2>
+                </div>
+                <div class="privacy-list">
+                  <p>手机号仅用于身份验证；案件、证据与文书按租户和用户隔离存储，仅用于你主动发起的服务流程。</p>
+                  <p>AI 生成内容会标注来源、风险与待核验引用；文书草稿默认处于待人工审核状态，审核意见会随草稿保留。</p>
+                  <p>你可以随时在服务中心提交工单、反馈或查看审计报表；正式法律意见应由执业律师出具。</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-head">
+        <span class="brand-mark"><i data-lucide="scale"></i></span>
+        <h2>登录张伟律师法律工作台</h2>
+        <p class="muted">手机号一键登录，首次登录自动注册</p>
+      </div>
+      <div class="auth-form">
+        <label>
+          <span>手机号</span>
+          <input id="authPhone" type="tel" maxlength="11" placeholder="13800138000" autocomplete="tel">
+        </label>
+        <p id="authHint" class="auth-hint"></p>
+        <button id="phoneLoginBtn" class="primary-btn auth-submit" type="button">
+          <i data-lucide="log-in"></i><span>登录 / 注册</span>
+        </button>
+        <button id="guestBtn" class="ghost-btn auth-guest" type="button">
+          <i data-lucide="user"></i><span>以访客身份继续</span>
+        </button>
+      </div>
+      <p class="auth-legal-note">登录即代表同意：AI 内容仅供流程参考，不构成正式法律意见。</p>
+    </div>
+  </div>
+
+  <div id="complianceModal" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="complianceModalTitle">
+      <div class="modal-head">
+        <h2 id="complianceModalTitle">服务须知</h2>
+        <button id="complianceModalClose" class="icon-btn" type="button" aria-label="关闭服务须知">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <section>
+          <h3>AI 辅助边界</h3>
+          <p>平台输出基于内置规则或大模型生成，用于流程参考与文书起稿辅助，不构成正式法律意见，也不建立律师委托关系。</p>
+        </section>
+        <section>
+          <h3>数据与隐私</h3>
+          <p>手机号仅用于身份验证；案件、证据与文书按租户和用户隔离存储，仅用于你主动发起的服务流程。</p>
+        </section>
+        <section>
+          <h3>人工审核</h3>
+          <p>高风险结论、未核验引用与文书草稿默认进入人工审核；涉及重大权益、时效或程序事项时，请由执业律师复核。</p>
+        </section>
+        <section>
+          <h3>使用边界</h3>
+          <p>请勿上传与案件无关的敏感个人信息；对生成内容有疑问时，可通过服务中心提交工单。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
